@@ -87,3 +87,50 @@ run_test("測試一", ads, CTR_MIN, CPA_LIMIT)
 run_test("測試二", ads, 0.04, CPA_LIMIT)
 run_test("測試三", [ads[2]], 0.03, 100)
 run_test("測試四", [], 0.03, 100)
+
+
+
+=== 測試一 (CTR_MIN=0.03, CPA_LIMIT=100) ===
+a_search  CTR=3.00%  CPA=100.00  建議=加碼
+b_social  CTR=2.00%  CPA=200.00  建議=換素材
+c_video  CTR=NA  CPA=NA  建議=尚無曝光
+d_email  CTR=4.00%  CPA=NA  建議=觀察轉換
+e_retarget  CTR=4.00%  CPA=150.00  建議=觀察轉換
+f_event  CTR=0.00%  CPA=NA  建議=換素材
+廣告數：6
+分類：加碼=1、觀察轉換=2、換素材=2、尚無曝光=1
+加碼名單：['a_search']
+總數：曝光=5500、點擊=130、花費=2300、訂單=15
+整體 CTR=2.36%  整體 CPA=153.33
+
+=== 測試二 (CTR_MIN=0.04, CPA_LIMIT=100) ===
+a_search  CTR=3.00%  CPA=100.00  建議=換素材
+b_social  CTR=2.00%  CPA=200.00  建議=換素材
+c_video  CTR=NA  CPA=NA  建議=尚無曝光
+d_email  CTR=4.00%  CPA=NA  建議=觀察轉換
+e_retarget  CTR=4.00%  CPA=150.00  建議=觀察轉換
+f_event  CTR=0.00%  CPA=NA  建議=換素材
+廣告數：6
+分類：加碼=0、觀察轉換=2、換素材=3、尚無曝光=1
+加碼名單：[]
+總數：曝光=5500、點擊=130、花費=2300、訂單=15
+整體 CTR=2.36%  整體 CPA=153.33
+
+=== 測試三 (CTR_MIN=0.03, CPA_LIMIT=100) ===
+c_video  CTR=NA  CPA=NA  建議=尚無曝光
+廣告數：1
+分類：加碼=0、觀察轉換=0、換素材=0、尚無曝光=1
+加碼名單：[]
+總數：曝光=0、點擊=0、花費=0、訂單=0
+整體 CTR=NA  整體 CPA=NA
+
+=== 測試四 (CTR_MIN=0.03, CPA_LIMIT=100) ===
+廣告數：0
+分類：加碼=0、觀察轉換=0、換素材=0、尚無曝光=0
+加碼名單：[]
+總數：曝光=0、點擊=0、花費=0、訂單=0
+整體 CTR=NA  整體 CPA=NA
+
+短說明
+零訂單 CPA 為 NA（非 0）：訂單為 0 時無法計算每單成本，設為 0 會被誤判成成本最低。
+測試二變更：a_search 由「加碼」改為「換素材」，因為 CTR_MIN 調高到 0.04，3.00% 未達門檻。
